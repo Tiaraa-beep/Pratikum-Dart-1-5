@@ -1,0 +1,47 @@
+import 'dart:io';
+
+void main(List<String> args) {
+  int noHari;
+  String namaHari;
+
+  stdout.write('Masukkan nomor hari [1..7]: ');
+  // Menangani kemungkinan input null atau tidak valid
+  String? input = stdin.readLineSync();
+  if (input == null || input.isEmpty) {
+    print('Input tidak valid.');
+    exit(1);
+  }
+
+  noHari = int.parse(input);
+
+  if (noHari < 1 || noHari > 7) {
+    print('SALAH: Anda harus memasukkan nilai 1..7');
+    exit(1);
+  }
+
+  switch (noHari) {
+    case 1:
+      namaHari = 'Minggu';
+      break;
+    case 2:
+      namaHari = 'Senin';
+      break;
+    case 3:
+      namaHari = 'Selasa';
+      break;
+    case 4:
+      namaHari = 'Rabu';
+      break;
+    case 5:
+      namaHari = 'Kamis';
+      break;
+    case 6:
+      namaHari = 'Jumat';
+      break;
+    default:
+      namaHari = 'Sabtu';
+      break;
+  }
+
+  print('Hari ke-$noHari adalah $namaHari');
+}
